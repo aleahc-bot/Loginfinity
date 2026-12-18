@@ -25,7 +25,7 @@
 <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <link href="../images/apple-touch-icon.png" rel="apple-touch-icon"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "@id": "https://logiinfinity.com/#business", "name": "LOGI Infinity Services", "legalName": "LOGI Infinity Services LLC", "slogan": "Vive con integridad.", "url": "https://logiinfinity.com/", "telephone": "+1-239-851-5644", "email": "office@logiinfinity.com", "logo": "https://logiinfinity.com/images/logi-infinity-services-logo.png", "image": "https://logiinfinity.com/images/logi-infinity-technician-service-van-cape-coral.webp", "priceRange": "$148-$248 service call", "address": {"@type": "PostalAddress", "streetAddress": "1610 NE 6th Terrace", "addressLocality": "Cape Coral", "addressRegion": "FL", "postalCode": "33909", "addressCountry": "US"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Lee County, FL"}, {"@type": "AdministrativeArea", "name": "Collier County, FL"}, {"@type": "AdministrativeArea", "name": "Charlotte County, FL"}, {"@type": "AdministrativeArea", "name": "Sarasota County, FL"}, {"@type": "City", "name": "Cape Coral, FL"}, {"@type": "City", "name": "Fort Myers, FL"}, {"@type": "City", "name": "North Fort Myers, FL"}, {"@type": "City", "name": "Lehigh Acres, FL"}, {"@type": "City", "name": "Estero, FL"}, {"@type": "City", "name": "Bonita Springs, FL"}, {"@type": "City", "name": "Naples, FL"}, {"@type": "City", "name": "Marco Island, FL"}, {"@type": "City", "name": "Port Charlotte, FL"}, {"@type": "City", "name": "Punta Gorda, FL"}, {"@type": "City", "name": "Venice, FL"}, {"@type": "City", "name": "North Port, FL"}], "knowsLanguage": ["en", "es"], "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Florida Certified Mechanical Contractor CMC1251760", "recognizedBy": {"@type": "GovernmentOrganization", "name": "Florida Department of Business and Professional Regulation"}}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": 89, "bestRating": "5"}, "sameAs": ["https://www.instagram.com/logi_infinity_services/"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://logiinfinity.com/"}, {"@type": "ListItem", "position": 2, "name": "Smart Thermostat", "item": "https://logiinfinity.com/thermostat.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://logiinfinity.com/"}, {"@type": "ListItem", "position": 2, "name": "Termostato inteligente", "item": "https://logiinfinity.com/thermostat.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Quién instala el termostato LOGI?", "acceptedAnswer": {"@type": "Answer", "text": "El equipo de LOGI Infinity Services instala y configura cada termostato."}}, {"@type": "Question", "name": "¿Puedo cambiar el color de la luz?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La iluminación ambiental es personalizable."}}, {"@type": "Question", "name": "¿Hay una app?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La app LOGI Home controla la temperatura, el ventilador y el modo, y muestra la temperatura interior y exterior y la humedad."}}]}</script>
 <link as="font" crossorigin="" href="../fonts/PlusJakartaSans-600.woff2" rel="preload" type="font/woff2"/>
 <style>
@@ -1481,6 +1481,177 @@
   .nav.fit-collapsed .menu-btn{display:block}
   .nav.fit-collapsed .nav-links.open{display:flex;flex-direction:column;position:absolute;top:84px;left:24px;right:24px;background:#fff;padding:16px;border:1px solid var(--line);border-radius:24px;gap:.25rem;box-shadow:0 20px 40px -20px rgba(43,16,99,.4)}
   .nav{max-width:1360px}
+
+  /* ===== Reviews page: all reviews with search ===== */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ra-sec{padding-top:40px}
+  .ra-top{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding:26px 30px;border-radius:26px;color:#fff;
+    background:radial-gradient(80% 120% at 100% 0,rgba(233,181,79,.22),transparent 55%),linear-gradient(140deg,var(--purple-deep),var(--purple-dark) 70%,#7a1bc0);margin-bottom:22px}
+  .ra-score{display:flex;align-items:center;gap:16px}
+  .ra-big{font-size:3.6rem;font-weight:600;line-height:1}
+  .ra-score div{display:flex;flex-direction:column}
+  .ra-stars{color:var(--gold);letter-spacing:2px;font-size:1.1rem}
+  .ra-score small{color:rgba(255,255,255,.7)}
+  .ra-facts{list-style:none;display:flex;gap:28px;justify-content:center}
+  .ra-facts li{display:flex;flex-direction:column;padding-left:14px;border-left:2px solid var(--gold)}
+  .ra-facts b{font-size:1.6rem;font-weight:600;line-height:1.1}.ra-facts span{font-size:.8rem;color:rgba(255,255,255,.72)}
+  .ra-g{border-color:rgba(255,255,255,.5)!important;color:#fff!important}
+  .ra-tools{display:flex;gap:12px;margin-bottom:14px}
+  .ra-search{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 8px 0 20px;color:var(--muted);transition:border-color .2s,box-shadow .2s}
+  .ra-search:focus-within{border-color:var(--purple);box-shadow:0 0 0 4px rgba(143,30,216,.12)}
+  .ra-search input{flex:1;border:0;outline:0;background:none;font:500 1.02rem var(--f-main);padding:15px 0;color:var(--ink);min-width:0}
+  .ra-search input::-webkit-search-cancel-button{display:none}
+  .ra-clear{width:34px;height:34px;border-radius:50%;border:0;background:#f3eefb;color:var(--purple);font-size:1.2rem;cursor:pointer}
+  .ra-tools select{border:1.5px solid var(--line);border-radius:999px;padding:0 18px;font:600 .92rem var(--f-main);background:#fff;color:var(--ink);cursor:pointer}
+  .ra-chips{margin-bottom:10px}
+  .ra-count{color:var(--muted);font-size:.92rem;margin:6px 0 16px}
+  .ra-list{columns:3 320px;column-gap:16px}
+  .ra-card{break-inside:avoid;margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;animation:fadeUp .35s ease both}
+  .ra-card header{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+  .ra-card header b{display:block;font-size:.98rem}.ra-card header small{color:var(--muted);font-size:.78rem}
+  .ra-card .g-av{width:40px;height:40px;flex:none}
+  .ra-meta{display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+  .ra-st{color:#fbbc04;letter-spacing:1px;font-size:.95rem}
+  .ra-src{margin-left:auto;font-weight:600;color:#5f6368}
+  .ra-text{font-size:.94rem;line-height:1.65;color:#3c4452}
+  .ra-card.clamp .ra-text{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+  .ra-card.clamp.open .ra-text{display:block}
+  .ra-muted{color:var(--muted);font-style:normal}
+  .ra-toggle{border:0;background:none;padding:6px 0 0;font:600 .88rem var(--f-main);color:var(--purple);cursor:pointer}
+  .ra-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .ra-tags span{font-size:.74rem;background:#f6f3fa;color:#5b5670;border-radius:999px;padding:.25rem .6rem}
+  .ra-card mark{background:#fde9b8;color:inherit;border-radius:3px;padding:0 1px}
+  .ra-empty{text-align:center;padding:40px;border:1.5px dashed var(--line);border-radius:20px;color:var(--muted)}
+  .ra-empty p{margin-bottom:14px}
+  .ra-more-wrap{text-align:center;margin-top:10px}
+  .ra-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:18px}
+  @media (max-width:1024px){.ra-top{grid-template-columns:1fr;gap:18px}.ra-facts{justify-content:flex-start}}
+  @media (max-width:600px){.ra-tools{flex-direction:column}.ra-tools select{padding:12px 18px}.ra-facts{gap:16px}.ra-big{font-size:3rem}}
+  .ra-search{flex:1 1 auto;min-width:0;margin:0}
+  .ra-search input{width:100%;box-shadow:none!important;border-radius:0}
+  .ra-tools select{width:auto;flex:none;height:auto;margin:0}
+
+  /* ===== Uniform page headers (same look as Our Work) ===== */
+  .pg-hero{padding-top:124px}
+  .pg-hero .wk-hero-copy{padding-bottom:64px}
+  .pg-hero .wk-hero-wall{height:480px}
+  .pg-hero h1{font-size:clamp(2.2rem,4.2vw,3.5rem);line-height:1.06}
+  .pg-hero .lead{max-width:540px}
+  .pg-hero .ab-hero-btns .btn-ghost svg{flex:none}
+  .pg-novis .wk-hero-in{grid-template-columns:1fr}
+  .pgv{position:relative;height:460px;align-self:center}
+  .pgv-robot{position:absolute;right:4%;bottom:4%;width:120px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));animation:robotfloat 5s ease-in-out infinite}
+  /* membership: fanned plan cards */
+  .pgv-plan{position:absolute;width:230px;padding:20px 22px;border-radius:20px;background:#fff;color:#2b1063;box-shadow:0 30px 50px -28px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:4px;
+    animation:pgvIn .9s cubic-bezier(.2,.7,.2,1) both,abBob 7s ease-in-out infinite}
+  .pgv-plan span{font:700 .75rem var(--f-alt);letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+  .pgv-plan b{font-size:2rem;font-weight:600}.pgv-plan b small{font-size:.9rem;color:var(--muted)}
+  .pgv-plan i{font-style:normal;font-size:.8rem;color:var(--muted)}
+  .pgv-p0{left:2%;top:8%;--r:-7deg}.pgv-p1{left:30%;top:0;--r:-2deg}.pgv-p2{left:6%;top:48%;--r:4deg}.pgv-p3{left:36%;top:40%;--r:-3deg;background:var(--gold)}
+  .pgv-p3 span{color:#2b1063}.pgv-p3 i{color:#5a3d00}
+  .pgv-plan{rotate:var(--r)}
+  .pgv-p1{animation-delay:.1s,1s}.pgv-p2{animation-delay:.2s,2s}.pgv-p3{animation-delay:.3s,3s}
+  @keyframes pgvIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+  /* financing: floating lender cards */
+  .pgv-lender{position:absolute;width:220px;height:92px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 30px 50px -28px rgba(0,0,0,.6);animation:pgvIn .9s cubic-bezier(.2,.7,.2,1) both,abBob 7s ease-in-out infinite}
+  .pgv-lender img{max-width:150px;max-height:40px}
+  .pgv-l0{left:4%;top:10%;rotate:-5deg}.pgv-l1{left:40%;top:28%;rotate:3deg;animation-delay:.15s,1.4s}.pgv-l2{left:8%;top:52%;rotate:-2deg;animation-delay:.3s,2.6s}
+  .pgv-chip{position:absolute;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.9rem;animation:pgvIn .9s both .5s,abBob 6s ease-in-out infinite 1s}
+  .pgv-c1{right:6%;top:4%;background:var(--gold);color:#2b1063}.pgv-c2{left:30%;bottom:6%;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+  /* reviews: drifting review cards */
+  .pgv-quotes{grid-template-columns:1fr 1fr!important}
+  .pgv-q{background:#fff;border-radius:18px;padding:16px 18px;color:#2d3340;box-shadow:0 20px 40px -30px rgba(0,0,0,.6)}
+  .pgv-q p{font-size:.88rem;line-height:1.5;margin:6px 0 8px}.pgv-q b{font-size:.8rem;color:var(--purple)}
+  .pgv-qs{color:#fbbc04;letter-spacing:1px;font-size:.85rem}
+  .pgv-quotes .wkh-track{gap:12px}
+  /* contact: photo with badges */
+  .pgv-photo{align-self:center}
+  .pgv-photo img{aspect-ratio:4/3.3!important;object-position:50% 20%!important}
+  @media (max-width:1024px){.pg-hero .wk-hero-copy{padding-bottom:12px}.pg-hero .wk-hero-wall{height:300px}.pgv{height:360px;max-width:520px}.pgv-photo{max-width:560px;margin-bottom:40px}}
+  @media (max-width:600px){.pg-hero{padding-top:104px}.pgv{height:300px}.pgv-plan{width:170px;padding:14px}.pgv-plan b{font-size:1.5rem}.pgv-lender{width:160px;height:70px}.pgv-robot{width:80px}.pgv-c2{display:none}}
+  @media (prefers-reduced-motion:reduce){.pgv-plan,.pgv-lender,.pgv-chip,.pgv-robot{animation:none}}
+  .pgv-plan{width:250px}.pgv-plan i{white-space:nowrap}
+
+  /* ===== Services page: service finder ===== */
+  .sf-sec{padding-top:56px}
+  .sf-head{text-align:center;margin-bottom:18px}.sf-head h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:.3rem}.sf-head p{color:var(--muted)}
+  .sf-sec .svc-filter{justify-content:center;margin-bottom:22px}
+  .sf{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:start}
+  .sf-list{display:grid;gap:8px}
+  .sf-item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:var(--f-main);transition:border-color .2s,background .2s,transform .2s}
+  .sf-item[hidden]{display:none}
+  .sf-item:hover{border-color:#cdb7ee;transform:translateX(3px)}
+  .sf-item.active{border-color:var(--purple);background:#f7f2fd;box-shadow:inset 4px 0 0 var(--purple)}
+  .sf-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#f3eefb;color:var(--purple);transition:background .2s,color .2s}
+  .sf-item.active .sf-ic{background:var(--purple);color:#fff}
+  .sf-txt{display:flex;flex-direction:column;min-width:0}.sf-txt b{font-size:1rem;color:var(--ink)}.sf-txt small{font-size:.82rem;color:var(--muted)}
+  .sf-arr{color:var(--purple);opacity:0;transition:opacity .2s,transform .2s}
+  .sf-item.active .sf-arr,.sf-item:hover .sf-arr{opacity:1;transform:translateX(2px)}
+  .sf-panels{position:sticky;top:104px}
+  .sf-panel{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -44px rgba(43,16,99,.5)}
+  .sf-panel.swap>*{animation:fadeUp .4s ease both}
+  .sf-photo{position:relative;height:220px;background:#1b0a3a}
+  .sf-photo img{width:100%;height:100%;object-fit:cover}
+  .sf-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,8,48,.55),transparent 55%)}
+  .sf-tag{position:absolute;left:20px;bottom:16px;z-index:1;font:700 .72rem var(--f-alt);letter-spacing:.1em;text-transform:uppercase;color:#2b1063;background:var(--gold);border-radius:999px;padding:.3rem .7rem}
+  .sf-body{padding:24px 28px 26px}
+  .sf-body h3{font-size:1.6rem;margin-bottom:.4rem}.sf-body h3 a{color:inherit}
+  .sf-body p{color:#4a4f5c}
+  .sf-best{margin:.7rem 0;font-size:.95rem}
+  .sf-bens{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .sf-bens li{display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:500;background:#f3eefb;color:var(--purple-dark);border-radius:999px;padding:.35rem .8rem}
+  .sf-bens svg{color:var(--purple)}
+  .sf-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .sf-sec .svc-none{text-align:center;margin-top:18px;color:var(--muted)}
+  /* promise: one compact strip */
+  .pr-strip{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:pr}
+  .pr-item{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+  .pr-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-weight:600;font-size:.9rem;margin-bottom:10px}
+  .pr-item h3{font-size:1rem;margin-bottom:.3rem}.pr-item p{font-size:.88rem;color:var(--muted)}
+  @media (max-width:1024px){.pr-strip{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:900px){.sf{grid-template-columns:1fr}.sf-panels{position:static}.sf-list{grid-template-columns:1fr 1fr}.sf-txt small{display:none}.sf-arr{display:none}}
+  @media (max-width:600px){.sf-list{grid-template-columns:1fr}.pr-strip{grid-template-columns:1fr 1fr}.sf-photo{height:170px}}
+
+  /* ===== Membership: pricing grid, every feature lined up ===== */
+  .pgx-sec{padding-top:56px}
+  .pgx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;gap:16px;align-items:stretch;padding-top:14px}
+  .pgc{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:24px 22px 22px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .pgc:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(43,16,99,.5);border-color:#cdb7ee}
+  .pgc-best{background:linear-gradient(165deg,var(--purple-deep),var(--purple-dark) 60%,#7a1bc0);border-color:transparent;color:#fff;box-shadow:0 40px 70px -40px rgba(43,16,99,.8);transform:translateY(-10px)}
+  .pgc-best:hover{transform:translateY(-14px)}
+  .pgc-top{display:flex;flex-direction:column;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .pgc-best .pgc-top{border-color:rgba(255,255,255,.18)}
+  .pgc-top em{position:absolute;top:-13px;left:22px;font:700 .72rem var(--f-alt);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:#2b1063;border-radius:999px;padding:.35rem .8rem}
+  .pgc-top h3{font-size:1.35rem}.pgc-best h3{color:#fff}
+  .pgc-top p{font-size:.86rem;color:var(--muted);min-height:2.6em;margin:.2rem 0 .8rem}.pgc-best .pgc-top p{color:rgba(255,255,255,.75)}
+  .pgc-price b{font-size:2.3rem;font-weight:600;line-height:1;color:#2b1063}.pgc-best .pgc-price b{color:#fff}
+  .pgc-price small{font-size:.9rem;color:var(--muted)}.pgc-best .pgc-price small{color:rgba(255,255,255,.7)}
+  .pgc-price.flip{animation:fadeUp .35s ease}
+  .pgc-alt{font-size:.8rem;color:var(--muted);margin-top:4px}.pgc-best .pgc-alt{color:rgba(255,255,255,.65)}
+  .pgc-save{align-self:flex-start;margin-top:10px;font:700 .78rem var(--f-alt);color:#2b1063;background:var(--gold-soft);border-radius:999px;padding:.32rem .7rem}
+  .pgc-best .pgc-save{background:var(--gold)}
+  .pgx[data-bill="mo"] .pp-yr,.pgx[data-bill="yr"] .pp-mo{display:none}
+  .pgx .pp-yr,.pgx .pp-mo{display:inline}
+  .pgx[data-bill="mo"] .pp-yr,.pgx[data-bill="yr"] .pp-mo{display:none}
+  .pgc-feats{list-style:none;display:grid;gap:9px;padding:16px 0 18px;align-content:start}
+  .pgc-feats li{display:flex;gap:9px;font-size:.86rem;line-height:1.35;color:#2d3340}
+  .pgc-best .pgc-feats li{color:#fff}
+  .pgc-feats .mk{flex:none;min-width:22px;height:22px;padding:0 4px;border-radius:999px;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:#efe6fb;color:var(--purple)}
+  .pgc-best .pgc-feats .mk{background:rgba(255,255,255,.16);color:var(--gold)}
+  .pgc-feats li.off{color:#b3b6be}.pgc-feats li.off .mk{background:#f2f2f4;color:#c2c4cb}
+  .pgc-best .pgc-feats li.off{color:rgba(255,255,255,.4)}
+  .pgc-cta{align-self:end;justify-content:center;width:100%}
+  @media (max-width:1100px){.pgx{grid-template-columns:repeat(4,minmax(270px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 12px;margin:0 -4px}.pgc{scroll-snap-align:start}.pgc-best{transform:none}}
+  .pgc-top em{position:static;align-self:flex-start;margin:-8px 0 8px}
+  .pgc:not(.pgc-best) .pgc-top h3{margin-top:22px}
+  .pgc-top p{min-height:4.1em}
+  .pgc-save{white-space:nowrap}
+  .pgc{padding-top:20px}
+  .pgc-top p{min-height:4.8em}
+  .ab-mission-grid>*{min-width:0}
+  .ab-letters>*{min-width:0}
+  .ab-letter span{overflow-wrap:anywhere;text-align:center}
+  @media (max-width:640px){.ab-letter span{font-size:.56rem;letter-spacing:.02em}}
 </style>
 <link rel="alternate" hreflang="en" href="https://logiinfinity.com/thermostat.html">
 <link rel="alternate" hreflang="es" href="https://logiinfinity.com/es/thermostat.html">
@@ -1498,12 +1669,16 @@
 </div>
 </header>
 <main id="top">
-<section class="page-hero">
-<div class="wrap">
+<section class="wk-hero pg-hero">
+<div class="wrap wk-hero-in">
+<div class="wk-hero-copy">
 <nav aria-label="Ruta de navegación" class="crumbs"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Termostato inteligente</span></nav>
+<span class="eyebrow">Termostato inteligente</span>
 <h1>Termostato inteligente Wi-Fi de LOGI</h1>
 <p class="lead">Nuestro propio termostato inteligente, con iluminación ambiental del color que usted elija y control total desde la app LOGI Home. Pruébelo abajo.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="contact.html#contact">Solicitar servicio</a><a class="btn btn-outline" href="tel:+12398515644"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg> Llame al (239) 851-5644</a></div>
+<div class="ab-hero-btns"><a class="btn btn-gold" href="contact.html#contact">Solicitar servicio</a><a class="btn btn-ghost" href="tel:+12398515644"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg> Llame al (239) 851-5644</a></div>
+</div>
+<div aria-hidden="true" class="wk-hero-wall"><div class="wkh-col"><div class="wkh-track"><img alt="" decoding="async" height="1066" loading="lazy" src="../images/logi-smart-wifi-thermostat-and-app-setup.webp" width="1600"/><img alt="" decoding="async" height="733" loading="lazy" src="../images/logi-technician-smart-thermostat-setup.webp" width="1100"/><img alt="" decoding="async" height="1066" loading="lazy" src="../images/logi-smart-wifi-thermostat-and-app-setup.webp" width="1600"/><img alt="" decoding="async" height="733" loading="lazy" src="../images/logi-technician-smart-thermostat-setup.webp" width="1100"/></div></div><div class="wkh-col rev"><div class="wkh-track"><img alt="" decoding="async" height="733" loading="lazy" src="../images/logi-thermostat-adjusting-wall-app.webp" width="1100"/><img alt="" decoding="async" height="733" loading="lazy" src="../images/logi-home-app-thermostat-controls.webp" width="1100"/><img alt="" decoding="async" height="733" loading="lazy" src="../images/logi-thermostat-adjusting-wall-app.webp" width="1100"/><img alt="" decoding="async" height="733" loading="lazy" src="../images/logi-home-app-thermostat-controls.webp" width="1100"/></div></div><div class="wkh-col"><div class="wkh-track"><img alt="" decoding="async" height="1100" loading="lazy" src="../images/logi-thermostat-ambient-lighting-colors.webp" width="1100"/><img alt="" decoding="async" height="1100" loading="lazy" src="../images/logi-smart-wifi-thermostat-app.webp" width="1100"/><img alt="" decoding="async" height="1100" loading="lazy" src="../images/logi-thermostat-ambient-lighting-colors.webp" width="1100"/><img alt="" decoding="async" height="1100" loading="lazy" src="../images/logi-smart-wifi-thermostat-app.webp" width="1100"/></div></div></div>
 </div>
 </section>
 <!-- LOGI Smart Wi-Fi Thermostat -->
@@ -1867,7 +2042,7 @@
     render();
     // Gallery lightbox
     const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
-    document.getElementById('tsGallery').addEventListener('click',e=>{
+    const tsg=document.getElementById('tsGallery'); if(tsg) tsg.addEventListener('click',e=>{
       const g=e.target.closest('.g'); if(!g) return;
       lbImg.src=g.dataset.full; lbImg.alt=g.querySelector('img').alt; lb.hidden=false;
     });
@@ -2025,15 +2200,30 @@
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
-  // ===== Services guide filter =====
+  // ===== Services page: need filter + service finder =====
   (function(){
-    const f=document.getElementById('svcFilter'); if(!f) return;
-    const rows=[...document.querySelectorAll('#svcRows .svc-row')];
+    const f=document.getElementById('svcFilter'), sf=document.getElementById('sf'); if(!f||!sf) return;
+    const items=[...sf.querySelectorAll('.sf-item')], panels=[...sf.querySelectorAll('.sf-panel')];
+    function pick(i,focus){
+      items.forEach((t,j)=>{const on=j===i;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on});
+      panels[i].classList.remove('swap');void panels[i].offsetWidth;panels[i].classList.add('swap');
+      if(focus) items[i].focus();
+      if(innerWidth<900) panels[i].scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+    items.forEach((t,i)=>{
+      t.addEventListener('click',()=>pick(i));
+      t.addEventListener('keydown',e=>{
+        const vis=items.filter(x=>!x.hidden), k=vis.indexOf(t);
+        if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();pick(items.indexOf(vis[(k+1)%vis.length]),true)}
+        if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();pick(items.indexOf(vis[(k-1+vis.length)%vis.length]),true)}
+      });
+    });
     f.addEventListener('click',e=>{
       const b=e.target.closest('[data-cat]'); if(!b) return;
       f.querySelectorAll('[data-cat]').forEach(c=>{const on=c===b;c.classList.toggle('active',on);c.setAttribute('aria-pressed',on)});
-      let n=0; rows.forEach(r=>{const show=b.dataset.cat==='all'||r.dataset.cat===b.dataset.cat;r.hidden=!show;if(show){n++;r.classList.add('in')}});
-      document.getElementById('svcNone').hidden=n>0;
+      const cat=b.dataset.cat; let first=-1;
+      items.forEach((t,i)=>{const show=cat==='all'||t.dataset.cat===cat;t.hidden=!show;if(show&&first<0)first=i});
+      if(first>=0) pick(first);
     });
   })();
 
@@ -2078,6 +2268,14 @@
       if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();pick((cur+tabs.length-1)%tabs.length);tabs[cur].focus()}})});
     bills.forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.bill;root.dataset.bill=bill;bills.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});render()}));
     render();
+  })();
+
+  // ===== Membership pricing grid: monthly / yearly =====
+  (function(){
+    const g=document.getElementById('pgx'); if(!g) return;
+    const bills=[...document.querySelectorAll('#plans-picker .pp-bill button')];
+    bills.forEach(b=>b.addEventListener('click',()=>{g.dataset.bill=b.dataset.bill;bills.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});
+      g.querySelectorAll('.pgc-price').forEach(p=>{p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')})}));
   })();
 
   // ===== Services bento: little live animations =====
@@ -2162,6 +2360,63 @@
     lb.querySelector('.wk-lb-x').onclick=close;
     lb.addEventListener('click',e=>{if(e.target===lb) close()});
     document.addEventListener('keydown',e=>{if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1)});
+  })();
+
+  // ===== Reviews page: search, topics, sort, show more =====
+  (function(){
+    const src=document.getElementById('raData'); if(!src) return;
+    const R=JSON.parse(src.textContent), list=document.getElementById('raList'), q=document.getElementById('raQ'), clr=document.getElementById('raClear');
+    const sortSel=document.getElementById('raSort'), count=document.getElementById('raCount'), more=document.getElementById('raMore');
+    const chips=[...document.querySelectorAll('#raChips .chip')];
+    const ES=document.documentElement.lang==='es';
+    const T=ES?{of:'de',showing:'Mostrando',reviews:'reseñas',match:'para',none:'Ninguna reseña coincide con esa búsqueda. Pruebe con otra palabra.',rated:'Calificó con 5 estrellas, sin comentario escrito.',edited:'editada',more:'Leer más',less:'Leer menos',reset:'Ver todas las reseñas'}
+                :{of:'of',showing:'Showing',reviews:'reviews',match:'for',none:'No reviews match that search. Try another word.',rated:'Rated 5 stars with no written comment.',edited:'edited',more:'Read more',less:'Show less',reset:'Show all reviews'};
+    const COLORS=['#8f1ed8','#e07a1f','#1f8fd8','#d8452b','#5d0f9a','#c99530','#1a9c7a'];
+    const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    R.forEach(r=>{r._s=fold(r.n+' '+r.t+' '+r.x.join(' ')+' '+r.p)});
+    const fmt=d=>{const [y,m]=d.split('-');return new Date(+y,+m-1,1).toLocaleDateString(ES?'es':'en-US',{month:'short',year:'numeric'})};
+    let tag='', shown=12, PAGE=12;
+    function mark(text,terms){
+      let h=esc(text); if(!terms.length) return h;
+      // highlight accent-insensitively by walking the folded text
+      const f=fold(text); const hits=[];
+      terms.forEach(t=>{let i=0;while((i=f.indexOf(t,i))>-1){hits.push([i,i+t.length]);i+=t.length}});
+      if(!hits.length) return h;
+      hits.sort((a,b)=>a[0]-b[0]); const merged=[];
+      hits.forEach(x=>{const l=merged[merged.length-1]; if(l&&x[0]<=l[1]) l[1]=Math.max(l[1],x[1]); else merged.push(x.slice())});
+      let out='',p=0; merged.forEach(([a,b])=>{out+=esc(text.slice(p,a))+'<mark>'+esc(text.slice(a,b))+'</mark>';p=b}); return out+esc(text.slice(p));
+    }
+    function card(r,terms){
+      const body=r.t?`<p class="ra-text">${mark(r.t,terms).replace(/\n+/g,'<br><br>')}</p>${r.t.length>320?`<button type="button" class="ra-toggle">${T.more}</button>`:''}`:`<p class="ra-text ra-muted">${T.rated}</p>`;
+      const L=x=>ES?x.replace('Great price','Excelente precio').replace('Reasonable price','Precio razonable').replace(/^Price:/,'Precio:').replace(/^Services:/,'Servicios:').replace(/^Repair wait time:/,'Espera para la reparación:').replace(/^Response time:/,'Tiempo de respuesta:'):x;
+      const tags=[r.p,...r.x.map(x=>x.replace(' | ',': '))].filter(Boolean).map(x=>`<span>${esc(L(x))}</span>`).join('');
+      return `<article class="ra-card${r.t.length>320?' clamp':''}" lang="${r.l}">
+        <header><span class="g-av" style="--c:${COLORS[r.o%COLORS.length]}">${esc(r.n[0].toUpperCase())}</span><div><b>${mark(r.n,terms)}</b><small>${esc(r.m)}</small></div></header>
+        <div class="ra-meta"><span class="ra-st" aria-label="5 de 5 estrellas">★★★★★</span><span>${fmt(r.d)}${r.e?' · '+T.edited:''}</span><span class="ra-src">Google</span></div>
+        ${body}${tags?`<div class="ra-tags">${tags}</div>`:''}</article>`;
+    }
+    function render(){
+      const terms=fold(q.value.trim()).split(/\s+/).filter(w=>w.length>1);
+      let rows=R.filter(r=>(!tag||r.g.includes(tag))&&terms.every(t=>r._s.includes(t)));
+      const s=sortSel.value;
+      rows.sort((a,b)=>s==='long'?b.t.length-a.t.length:s==='old'?(a.d.localeCompare(b.d)||b.o-a.o):(b.d.localeCompare(a.d)||a.o-b.o));
+      const vis=rows.slice(0,shown);
+      list.innerHTML=vis.length?vis.map(r=>card(r,terms)).join(''):`<div class="ra-empty"><p>${T.none}</p><button type="button" class="btn btn-outline" id="raReset">${T.reset}</button></div>`;
+      count.textContent=`${T.showing} ${vis.length} ${T.of} ${rows.length} ${T.reviews}${q.value.trim()?` ${T.match} “${q.value.trim()}”`:''}`;
+      more.parentElement.hidden=rows.length<=shown;
+      clr.hidden=!q.value;
+      const rs=document.getElementById('raReset'); if(rs) rs.onclick=()=>{q.value='';setTag('');};
+    }
+    function setTag(k){tag=k;shown=PAGE;chips.forEach(c=>{const on=c.dataset.tag===k;c.classList.toggle('active',on);c.setAttribute('aria-pressed',on)});render()}
+    let t=null; q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{shown=PAGE;render();const u=new URL(location);q.value.trim()?u.searchParams.set('q',q.value.trim()):u.searchParams.delete('q');history.replaceState(null,'',u)},120)});
+    clr.onclick=()=>{q.value='';shown=PAGE;render();q.focus()};
+    sortSel.onchange=()=>{shown=PAGE;render()};
+    chips.forEach(c=>c.addEventListener('click',()=>setTag(c.dataset.tag)));
+    more.onclick=()=>{shown+=PAGE;render()};
+    list.addEventListener('click',e=>{const b=e.target.closest('.ra-toggle');if(!b)return;const c=b.closest('.ra-card');c.classList.toggle('open');b.textContent=c.classList.contains('open')?T.less:T.more});
+    const pq=new URLSearchParams(location.search).get('q'); if(pq) q.value=pq;
+    render();
   })();
 
   // Scroll reveal
