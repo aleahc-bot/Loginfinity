@@ -1652,6 +1652,12 @@
   .ab-letters>*{min-width:0}
   .ab-letter span{overflow-wrap:anywhere;text-align:center}
   @media (max-width:640px){.ab-letter span{font-size:.56rem;letter-spacing:.02em}}
+  /* pricing cards: plain flex columns (works in every browser, no subgrid) */
+  .pgx{grid-template-rows:none}
+  .pgc{display:flex;flex-direction:column;grid-row:auto}
+  .pgc-feats{flex:1}
+  .pgc-cta{margin-top:auto}
+  .pgc:not(.pgc-best) .pgc-top h3{margin-top:26px}
 </style>
 <link rel="alternate" hreflang="en" href="https://logiinfinity.com/membership.html">
 <link rel="alternate" hreflang="es" href="https://logiinfinity.com/es/membership.html">
