@@ -1460,11 +1460,26 @@
   .lang-sw span{padding:.42rem .62rem;border-radius:999px;color:#6b6480;transition:background .2s,color .2s}
   .lang-sw span.on{background:var(--purple-deep);color:#fff}
   .lang-sw:hover span:not(.on){color:var(--purple)}
-  @media (max-width:1360px){.nav-links{gap:.1rem}.nav-links a{padding-left:.7rem;padding-right:.7rem}}
   @media (max-width:420px){.lang-sw span{padding:.38rem .5rem}}
   .nav-cta .btn{white-space:nowrap}
-  @media (max-width:1560px){html[lang="es"] .nav-cta .ph{display:none}html[lang="es"] .nav-cta .btn-primary{padding:.8rem .95rem}}
-  @media (max-width:1400px){html[lang="en"] .nav-cta .ph{display:none}html[lang="en"] .nav-cta .btn-primary{padding:.8rem .95rem}}
+
+  /* Menu always on one line */
+  .nav-links a{white-space:nowrap}
+
+  /* Header that fits itself: nothing shrinks or overlaps. The script below steps it down when space runs out */
+  .nav{gap:16px}
+  .nav>*{flex:none}
+  .nav .brand img{flex:none}
+  .nav-links{flex-wrap:nowrap}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav.fit-compact .nav-cta .ph{display:none}
+  .nav.fit-compact .nav-cta .btn-primary{padding:.8rem .95rem}
+  .nav.fit-compact .nav-links{gap:0}
+  .nav.fit-compact .nav-links a{padding-left:.62rem;padding-right:.62rem}
+  .nav.fit-collapsed .nav-links{display:none}
+  .nav.fit-collapsed .menu-btn{display:block}
+  .nav.fit-collapsed .nav-links.open{display:flex;flex-direction:column;position:absolute;top:84px;left:24px;right:24px;background:#fff;padding:16px;border:1px solid var(--line);border-radius:24px;gap:.25rem;box-shadow:0 20px 40px -20px rgba(43,16,99,.4)}
+  .nav{max-width:1360px}
 </style>
 <link rel="alternate" hreflang="en" href="https://logiinfinity.com/reviews.html">
 <link rel="alternate" hreflang="es" href="https://logiinfinity.com/es/reviews.html">
@@ -1955,6 +1970,19 @@
     const m=document.querySelector('.hero-full .hero-media img'); if(!m||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let ticking=false;
     addEventListener('scroll',()=>{if(ticking) return;ticking=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,900);m.style.transform=`translateY(${y*0.25}px) scale(1.05)`;ticking=false})},{passive:true});
+  })();
+
+  // ===== Header fit: full menu if it fits, then phone icon only, then the menu button =====
+  (function(){
+    const nav=document.querySelector('header .nav'); if(!nav) return;
+    const over=()=>{const cs=getComputedStyle(nav);const need=[...nav.children].reduce((s,c)=>s+(getComputedStyle(c).display==='none'?0:c.getBoundingClientRect().width),0)+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.columnGap||0)*(nav.children.length-1)+8;return need>nav.clientWidth};
+    function fit(){
+      nav.classList.remove('fit-compact','fit-collapsed');
+      if(over()) nav.classList.add('fit-compact');
+      if(over()) nav.classList.add('fit-collapsed');
+    }
+    fit(); addEventListener('resize',fit); addEventListener('load',fit);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
   // ===== Services guide filter =====
